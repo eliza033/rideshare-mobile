@@ -47,6 +47,35 @@ main {
     cursor: default;
 }
 
+.meeting-picker {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid #8090aa;
+    border-radius: 12px;
+}
+
+.meeting-picker h2,
+.meeting-picker p {
+    margin: 4px 0;
+}
+
+.meeting-picker input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #8090aa;
+    border-radius: 8px;
+    background: #111a2a;
+    color: #edf2fc;
+    font: inherit;
+}
+
+.meeting-note {
+    color: #b8c4d8;
+}
+
 .pwa-note {
     max-width: 720px;
     margin: 0 auto;
