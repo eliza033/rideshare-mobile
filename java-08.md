@@ -40,10 +40,19 @@ Hapat: Kontrollo skedarët që do të publikohen, veçanërisht raportin dhe kod
 Pritshmëria: Nuk publikohen koordinata reale, adresa personale, fjalëkalime ose çelësa sekretë.  
 Vëzhgimi: Në kodin e shtuar ruhet vetëm saktësia e leximit; koordinatat nuk paraqiten dhe nuk dërgohen.
 
-## Parashikimi me kolegun
+## Prova me një hyrje të re
 
-Parashikimi: Nëse fusha ndryshohet nga “Biblioteka” në “Parkingu” pa klikuar konfirmimin, zgjedhja e konfirmuar mbetet “Biblioteka”. Nëse fusha bosh konfirmohet, shfaqet kërkesa për ta shkruar vendtakimin dhe zgjedhja e mëparshme nuk ndryshon.  
-Vëzhgimi: Pasi shkrova “Parkingu” pa konfirmuar, “Biblioteka” mbeti vendtakimi i konfirmuar. Kur e lashë fushën bosh dhe klikoja konfirmimin, doli “Shkruaj vendtakimin para se ta konfirmosh.”; në atë provë, “Parkingu” mbeti i konfirmuar.
+Hyrja që provova: Pasi konfirmova “Biblioteka”, shkrova “Parkingu” në fushë pa klikuar përsëri “Konfirmo në telefon”.
+
+Parashikimi im para klikimit: Vendtakimi i konfirmuar do të mbetej “Biblioteka”, sepse nuk e konfirmova tekstin e ri.
+
+Çfarë pashë realisht: Fusha tregoi “Parkingu”, ndërsa “Vendtakimi i konfirmuar” vazhdoi të tregonte “Biblioteka”.
+
+Skedari dhe funksioni që e shpjegojnë: `aplikacioni/src/components/Vendtakimi.tsx`; fusha ndryshon `teksti` me `setTeksti`, ndërsa `konfirmoVendtakimin` e kopjon te `vendtakimi` vetëm kur klikohet butoni.
+
+Çfarë kuptova ose korrigjova: Kuptova se teksti që po shkruaj dhe vendtakimi i konfirmuar janë dy gjendje të ndara. Nuk bëra korrigjim pas kësaj prove, sepse rezultati përputhej me parashikimin.
+
+Prova shtesë me fushë bosh: Klikova “Konfirmo në telefon” kur fusha ishte bosh. U shfaq “Shkruaj vendtakimin para se ta konfirmosh.” dhe “Parkingu” mbeti i konfirmuar.
 
 ## Ndihma nga AI
 
