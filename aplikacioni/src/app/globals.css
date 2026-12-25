@@ -46,3 +46,22 @@ main {
     color: #e4eaf4;
     cursor: default;
 }
+
+.pwa-note {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 24px 0;
+    color: #dbe4f4;
+}
+
+.pwa-note a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-weight: 700;
+}
+
+.pwa-note p {
+    margin: 6px 0;
+    color: #b8c4d8;
+}

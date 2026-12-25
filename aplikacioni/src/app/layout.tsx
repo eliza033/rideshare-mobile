@@ -1,4 +1,10 @@
 import "./globals.css";
+import Pwa from "@/components/Pwa";
+
+export const metadata = {
+  title: "RideShare AAB",
+  description: "Lista publike e udhëtimeve drejt AAB.",
+};
 
 export default function RootLayout({
   children,
@@ -7,7 +13,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="sq">
-      <body>{children}</body>
+      <body>
+        <Pwa />
+        {children}
+      </body>
     </html>
   );
 }
