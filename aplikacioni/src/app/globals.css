@@ -30,6 +30,31 @@ main {
     padding: 18px;
 }
 
+.favorite-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 8px 8px 4px 0;
+    padding: 8px 14px;
+    border: 1px solid #c78b2f;
+    border-radius: 8px;
+    background: #2b2417;
+    color: #ffe2a3;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.favorite-action:disabled {
+    opacity: 0.85;
+    cursor: default;
+}
+
+.favorite-note {
+    color: #b8c4d8;
+}
+
 .action {
     display: inline-flex;
     align-items: center;
