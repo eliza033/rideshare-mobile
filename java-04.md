@@ -16,7 +16,7 @@ Vendosa përkohësisht `WHERE false` te pyetja e listës dhe kontrollova mesazhi
 
 ### Prova 3: Lidhja dhe privatësia e konfigurimit
 
-Kontrollova lidhjen me databazën dhe konfigurimin `DATABASE_URL`. Skedari `aplikacioni/.gitignore` përjashton skedarët `.env` dhe `.env.*`, përfshirë `.env.local`, nga Git.
+Kontrollova lidhjen me databazën dhe konfigurimin `DATABASE_URL`. Skedari `.gitignore` në rrënjë përjashton `.env` dhe `.env.*`, përfshirë `aplikacioni/.env.local`, nga Git.
 
 ## Ku gjendet puna
 
