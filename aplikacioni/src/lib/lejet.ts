@@ -16,6 +16,19 @@ export async function profiliIm(): Promise<Profil | null> {
     return rows[0] as Profil;
   }
 
+export async function lexoProfilin(): Promise<Profil | null> {
+  const session = await getServerSession(authOptions);
+  const id = session?.user?.id;
+  if (!id || !/^\d+$/.test(id)) return null;
+  const sql = getSql();
+  const rows = await sql`
+    SELECT github_id AS id, emri, roli
+    FROM profilet
+    WHERE github_id = ${id}
+  `;
+  return (rows[0] as Profil | undefined) ?? null;
+}
+
 export async function ndryshoOren(id: string, ora: string) {
   const p = await profiliIm();
   if (!p) return "hyr";

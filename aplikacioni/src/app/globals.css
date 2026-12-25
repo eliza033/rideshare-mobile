@@ -55,6 +55,40 @@ main {
     color: #b8c4d8;
 }
 
+.live-trip {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #52637d;
+    border-radius: 12px;
+}
+
+.live-trip h2,
+.live-trip p {
+    margin: 8px 0;
+}
+
+.live-requests {
+    display: grid;
+    gap: 10px;
+}
+
+.live-request {
+    padding: 12px;
+    border: 1px solid #52637d;
+    border-radius: 8px;
+}
+
+.live-status {
+    color: #a9d6b3;
+}
+
+.live-warning {
+    padding: 10px;
+    border-left: 4px solid #f0b45c;
+    background: #292315;
+    color: #ffe2a3;
+}
+
 .action {
     display: inline-flex;
     align-items: center;

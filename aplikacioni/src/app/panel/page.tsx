@@ -2,6 +2,7 @@ import Link from "next/link";
 import Hyrja from "@/components/Hyrja";
 import { profiliIm } from "@/lib/lejet";
 import { ruajOren } from "./actions";
+import GjendjaUdhetimit from "@/components/GjendjaUdhetimit";
 
 export const dynamic = "force-dynamic";
 const mesazhet: Record<string, string> = {
@@ -35,7 +36,7 @@ export default async function Panel({ searchParams }: {
       <button type="submit">Ruaj orën</button>
       <p>Formulari i laboratorit provon ID 2. Serveri verifikon pronarin edhe nëse ID ndryshohet.</p>
     </form> : p && <p>Si udhëtar mund të shohësh udhëtimet; nuk mund të ndryshosh orën e shoferit.</p>}
+    {p?.roli === "shofer" && <GjendjaUdhetimit id="2" roli="shofer" />}
     <p><Link href="/">Kthehu te udhëtimet</Link></p>
-    <p>Kërkesa për vend mbetet simulim këtë javë.</p>
   </main>;
 }
