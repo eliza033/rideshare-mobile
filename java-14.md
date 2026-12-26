@@ -23,8 +23,12 @@ Vendimi para publikimit: testet dhe build-i lokal verifikohen para se të përdo
 
 ## Prova 2 — Demonstrimi publik
 
-- Adresa Vercel dhe commit-i i publikuar: plotësohen pas deployment-it.
-- Pajisja/shfletuesi, hapat e kërkesës/pranimit dhe rileximi: ende nuk janë verifikuar në version publik.
+- Adresa Vercel: `https://rideshare-mobile-mu.vercel.app/`.
+- Vercel shënoi `Ready` për source commit `f8f267a` (`Java 14: shto testet dhe dokumento verifikimin`). Pas konfigurimit të OAuth-it në Production u krijua redeployment dhe adresa publike u hap përsëri.
+- Në Incognito u hap adresa publike dhe lista u lexua nga Neon; udhëtimi 1 shfaqi 2 vende.
+- Pas konfigurimit të `GITHUB_ID`, `GITHUB_SECRET` dhe `NEXTAUTH_SECRET` në Vercel Production, hyrja me GitHub te `/panel` punoi për `eliza033` (`333393353`). Paneli lexoi nga Neon udhëtimin Pejë → AAB me 1 vend dhe kërkesën K-3 në gjendjen `U pranua`.
+- Në sesionin publik Incognito, hyrja me `eliza603` dhe faqja `/udhetimi/2/kerkesa` shfaqën po ashtu K-3 `U pranua`, 1 vend dhe njoftimin e shoferit. Paneli i shoferit dhe faqja e udhëtarit treguan të njëjtën gjendje të lexuar nga serveri.
+- K-3 ishte krijuar dhe pranuar më herët; në këtë deployment u verifikua rileximi i gjendjes së ruajtur në dy sesione, jo krijimi/pranimi i një kërkese të re.
 
 ## Prova 3 — Udhëzimet në README
 
@@ -32,7 +36,7 @@ README përshkruan rrugën `aplikacioni/`, instalimin me `npm ci`, testet, build
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Testet automatike simulojnë përgjigjet e funksionit dhe nuk zëvendësojnë provën e integrimit në databazë. Publikimi dhe kontrolli i SHA-së në Vercel mbeten për t’u kryer.
+Testet automatike simulojnë përgjigjet e funksionit dhe nuk zëvendësojnë provën e integrimit në databazë. Paneli publik, lidhja me Neon dhe rileximi i kërkesës së pranuar nga dy sesione u verifikuan. Nuk u krijua një kërkesë e re në deployment-in e Javës 14.
 
 ## Përdorimi i AI
 
