@@ -2,7 +2,7 @@
 
 ## Përgatitja
 
-Udhëtimi i provës: ID 2. Prova kërkon udhëtar dhe shofer pronar me dy sesione të ndara. Deri tani kam vetëm një llogari GitHub, prandaj nuk i raportoj si të kryera provat mes dy roleve.
+Udhëtimi i provës: ID 2. Provat 1 dhe 2 u kryen me sesione të ndara: llogaria e shoferit pronar dhe llogaria e udhëtarit.
 
 ## Çfarë ndërtova
 
@@ -28,20 +28,20 @@ Pranimi bëhet në funksionin SQL me rreshtat e kërkesës dhe udhëtimit të ky
 
 Hapat: Me dy sesione, udhëtari kërkon një vend te udhëtimi me 2 vende; shoferi pret poll-in pa rifreskuar faqen.  
 Pritshmëria: Kërkesa ruhet në Neon; shoferi e sheh “Në pritje”; vendet mbeten 2.  
-Vëzhgimi: Nuk është provuar ende me dy llogari.
+Vëzhgimi: Udhëtari dërgoi kërkesën. Pa rifreskuar panelin, shoferi e pa “Në pritje”; vendet mbetën 2.
 
 ### Prova 2 · Pranimi dhe përsëritja
 
 Hapat: Shoferi pronar pranon kërkesën. Provo të njëjtin pranim përsëri dhe kontrollo vendet në të dy ekranet.  
 Pritshmëria: Të dy ekranet tregojnë “U pranua” dhe 1 vend. Pranimi i përsëritur nuk e ul numrin përsëri.  
-Vëzhgimi: Nuk është provuar ende me dy llogari.
+Vëzhgimi: Pas pranimit, të dy ekranet treguan “U pranua” dhe 1 vend. Thirrja e dytë e funksionit në Neon ktheu `e_pranuar` dhe `1`; vendet nuk ranë përsëri.
 
 ### Prova 3 · Offline dhe rilidhja
 
 Hapat: Me një kërkesë në pritje, vendose vetëm dritaren e udhëtarit Offline në DevTools. Shoferi pranon online; pastaj rilidhe dritaren e udhëtarit.  
 Pritshmëria: Udhëtari mban pamjen e fundit dhe sheh paralajmërimin; pas rilidhjes merr statusin e ri dhe vendet pa Refresh manual.  
-Vëzhgimi: Nuk është provuar ende me dy dritare dhe dy llogari.
+Vëzhgimi: Udhëtari ishte Offline kur shoferi pranoi K-3. Ekrani mbajti “Në pritje” dhe tregoi “Po rilidhemi”. Pas kthimit në No throttling, pa rifreskim, statusi u bë “U pranua” dhe vendet u bënë 1.
 
 ## Kufizimet dhe ndihma
 
-Nuk kam llogari të dytë për ta provuar vetë rrjedhën e të dy roleve; nuk ndaj fjalëkalime. Do ta provoj me një koleg që hyn me llogarinë e vet. AI ndihmoi në strukturimin e poll-it, kontrollit të sesionit dhe transaksionit SQL; rezultatet e tri provave do t’i plotësoj pasi t’i vëzhgoj realisht.
+Provat 1–3 u kryen në aplikacion me dy sesione. Përsëritja e pranimit u kontrollua duke thirrur të njëjtin funksion në Neon. AI ndihmoi në strukturimin e poll-it, kontrollit të sesionit dhe transaksionit SQL.
