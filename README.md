@@ -12,6 +12,22 @@ npm run dev
 
 Hape `http://localhost:3000`. Krijo `aplikacioni/.env.local` me `DATABASE_URL`, `GITHUB_ID`, `GITHUB_SECRET` dhe `NEXTAUTH_SECRET`. Mos i publiko vlerat e këtyre sekreteve.
 
+## Java 14 · Testet dhe publikimi
+
+Nga dosja e aplikacionit:
+
+```sh
+cd aplikacioni
+npm ci
+npm test
+npm run build
+npm run start
+```
+
+Testet automatike përdorin rezultate të simuluara të funksionit atomik; ato nuk shkruajnë në Neon. Pranimi real dhe pronësia kontrollohen veçmas me të dhëna fiktive në Neon.
+
+Në Vercel cakto `aplikacioni/` si Root Directory dhe vendos `DATABASE_URL`, `GITHUB_ID`, `GITHUB_SECRET` dhe `NEXTAUTH_SECRET` te Environment Variables. Mos i shkruaj vlerat private në README ose në Git.
+
 ## Skedarët e ushtrimeve
 
 - Java 4: `aplikacioni/schema.sql`, `aplikacioni/src/lib/db.ts`, `java-04.md`
