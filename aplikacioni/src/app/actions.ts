@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { lexoProfilin, profiliIm } from "@/lib/lejet";
 import { getSql } from "@/lib/db";
+import { pranoKerkeseSiPronar } from "@/lib/pranimi";
 
 export async function ruajPreferimin(udhetimId: string) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(udhetimId)) {
@@ -83,30 +84,25 @@ export async function kerkoVend(udhetimId: string) {
 }
 
 export async function pranoKerkesen(kerkesaId: string) {
-  if (!/^\d+$/.test(kerkesaId)) {
-    return { ok: false, mesazhi: "Kërkesa nuk u gjet." };
-  }
-
   try {
     const profili = await lexoProfilin();
     if (!profili) return { ok: false, mesazhi: "Hyr në llogari para se të pranosh kërkesën." };
-    const sql = getSql();
-    const rows = await sql`
-      SELECT rezultati, vende_mbetura
-      FROM prano_kerkesen_java10(${kerkesaId}::BIGINT, ${profili.id})
-    `;
-    const result = rows[0];
-    if (!result || result.rezultati !== "e_pranuar") {
+    const result = await pranoKerkeseSiPronar(kerkesaId, profili.id);
+    if (result.kind !== "accepted") {
       return {
         ok: false,
-        mesazhi: result?.rezultati === "pa_vende"
-          ? "Nuk ka vende të lira. Kërkesa mbetet në pritje."
-          : "Kërkesa nuk mund të pranohet nga kjo llogari.",
+        mesazhi: result.kind === "invalid"
+          ? "ID-ja e kërkesës është e pavlefshme."
+          : result.kind === "no_seats"
+            ? "Nuk ka vende të lira. Kërkesa mbetet në pritje."
+            : result.kind === "database_error"
+              ? "Pranimi nuk u ruajt. Provo përsëri."
+              : "Pranimi lejohet vetëm për shoferin pronar.",
       };
     }
     return {
       ok: true,
-      vende: Number(result.vende_mbetura),
+      vende: result.vende,
       mesazhi: "Pranimi u ruajt.",
     };
   } catch {

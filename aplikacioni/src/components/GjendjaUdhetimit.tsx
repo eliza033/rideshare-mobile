@@ -186,15 +186,21 @@ export default function GjendjaUdhetimit({
             <div className="live-requests">
               {pamja.kerkesat.length === 0 ? <p>Ende pa kërkesë.</p> : pamja.kerkesat.map((kerkesa) => (
                 <article className="live-request" key={kerkesa.id}>
-                  <p>{kerkesa.emri} · {kerkesa.status === "e_pranuar" ? "U pranua" : "Në pritje"}</p>
-                  {kerkesa.status === "ne_pritje" && (
+                  <p>Kërkesa K-{kerkesa.id} · {kerkesa.emri} · {kerkesa.status === "e_pranuar" ? "U pranua" : "Në pritje"}</p>
+                  {(kerkesa.status === "ne_pritje" || kerkesa.status === "e_pranuar") && (
                     <button
                       className="action"
                       type="button"
                       onClick={() => prano(kerkesa.id)}
-                      disabled={!mundTeVeproje || pamja.udhetim.vende < 1}
+                      disabled={!mundTeVeproje || (kerkesa.status === "ne_pritje" && pamja.udhetim.vende < 1)}
                     >
-                      {nePritje ? "Po ruhet…" : pamja.udhetim.vende > 0 ? "Prano kërkesën" : "Nuk ka vende të lira"}
+                      {nePritje
+                        ? "Po ruhet…"
+                        : kerkesa.status === "e_pranuar"
+                          ? "Provo përsëritjen e pranimit"
+                          : pamja.udhetim.vende > 0
+                            ? "Prano kërkesën"
+                            : "Nuk ka vende të lira"}
                     </button>
                   )}
                 </article>
