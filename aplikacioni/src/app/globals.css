@@ -9,6 +9,22 @@ body {
     box-sizing: border-box;
 }
 
+.app-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 24px 0;
+}
+
+.app-nav a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+}
+
 a {
     color: #89ddff;
 }
@@ -87,6 +103,38 @@ main {
     border-left: 4px solid #f0b45c;
     background: #292315;
     color: #ffe2a3;
+}
+
+.notifications {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.notifications h2,
+.notifications p {
+    margin: 4px 0;
+}
+
+.notification-list {
+    display: grid;
+    gap: 12px;
+}
+
+.notification-card {
+    padding: 14px;
+    border: 1px solid #52637d;
+    border-radius: 10px;
+}
+
+.notification-toast {
+    padding: 12px;
+    border-left: 4px solid #89ddff;
+    background: #172b3d;
+}
+
+.notification-read-state {
+    margin-top: 18px;
 }
 
 .action {

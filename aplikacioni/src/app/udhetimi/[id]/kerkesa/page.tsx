@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 import GjendjaUdhetimit from "@/components/GjendjaUdhetimit";
+import Njoftimet from "@/components/Njoftimet";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,7 @@ export default async function Kerkesa({
       <h1>Kërkesë për vend</h1>
       <p>Udhëtimi: {udhetim.nisja} → {udhetim.destinacioni}</p>
       <GjendjaUdhetimit id={id} roli="udhetar" />
+      <Njoftimet />
     </main>
   );
 }

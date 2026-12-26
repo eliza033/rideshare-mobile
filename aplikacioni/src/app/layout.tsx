@@ -1,5 +1,6 @@
 import "./globals.css";
 import Pwa from "@/components/Pwa";
+import Link from "next/link";
 
 export const metadata = {
   title: "RideShare AAB",
@@ -15,6 +16,11 @@ export default function RootLayout({
     <html lang="sq">
       <body>
         <Pwa />
+        <nav className="app-nav" aria-label="Navigimi kryesor">
+          <Link href="/">RideShare</Link>
+          <Link href="/njoftimet">Njoftimet</Link>
+          <Link href="/panel">Paneli im</Link>
+        </nav>
         {children}
       </body>
     </html>
