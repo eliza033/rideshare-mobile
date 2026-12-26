@@ -14,7 +14,7 @@ export function KartaUdhetimi({
   nePritje?: boolean;
   hyrje: boolean;
   preferimetDisponueshme?: boolean;
-  onRuaj: () => void;
+  onRuaj?: () => void;
 }) {
   return (
     <article className="trip-card">

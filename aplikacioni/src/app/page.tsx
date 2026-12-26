@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { lexoUdhetimet, type Udhetim } from "@/lib/udhetimet";
 import ListaUdhetimesh from "@/components/ListaUdhetimesh";
+import { KartaUdhetimi } from "@/components/KartaUdhetimi";
 import { profiliIm } from "@/lib/lejet";
 import { lexoPreferimet } from "@/lib/preferimet";
 
@@ -40,12 +41,23 @@ export default async function Home() {
       {udhetimet.length === 0 ? (
         <p>Nuk ka udhëtime për momentin.</p>
       ) : (
-        <ListaUdhetimesh
-          udhetimet={udhetimet}
-          preferimetFillestare={preferimet}
-          hyrje={Boolean(profili)}
-          preferimetDisponueshme={preferimetDisponueshme}
-        />
+        profili ? (
+          <ListaUdhetimesh
+            udhetimet={udhetimet}
+            preferimetFillestare={preferimet}
+            hyrje
+            preferimetDisponueshme={preferimetDisponueshme}
+          />
+        ) : (
+          <>
+            <h2>Të preferuarat 0</h2>
+            <div className="trip-list">
+              {udhetimet.map((udhetim) => (
+                <KartaUdhetimi key={udhetim.id} udhetim={udhetim} hyrje={false} />
+              ))}
+            </div>
+          </>
+        )
       )}
     </main>
   );
